@@ -32,9 +32,9 @@ body {
 }
 .container {
 	background-color: var(--grey-800);
-	min-width: 24rem;
+	width: min(87vw, 24rem);
 	border-radius: 0.75rem;
-	padding: 2.5rem;
+	padding: 1.5rem;
 	display: flex;
 	flex-flow: column;
 	gap: 1.5rem;
@@ -48,7 +48,8 @@ img {
 .location,
 .description,
 .socials,
-li a {
+li a,
+li a:visited {
 	color: white;
 	font-size: 0.875rem;
 	font-weight: 600;
@@ -58,40 +59,42 @@ li a {
 }
 .name {
 	font-size: 1.5rem;
-	letter-spacing: 0.01em;
+	letter-spacing: 0.015em;
 }
 .location {
-	margin: -1.1rem 0 0 0;
+	letter-spacing: 0.005em;
+	margin: -1rem 0 0 0;
 	color: var(--green);
 }
 .description {
 	font-weight: 400;
 }
 .socials {
-}
-ul {
 	width: 100%;
-}
-li {
-	list-style-type: none;
+	list-style: none;
 }
 li + li {
 	margin-top: 1rem;
 }
-/* edit font size later */
-li a {
+li a,
+li a:visited {
 	display: block;
-	font-size: 0.85rem;
-	letter-spacing: 0.02em;
+	letter-spacing: 0.01em;
 	text-decoration: none;
 	padding: 0.8rem;
 	border-radius: 0.5rem;
 	background-color: var(--grey-700);
 }
+li a:hover,
+li a:active,
+li a:focus {
+	color: var(--grey-900);
+	background-color: var(--green);
+}
 footer {
 	position: absolute;
 	right: 0;
-	bottom: 0;
+	bottom: -2rem;
 }
 .attribution {
 	color: white;
@@ -100,4 +103,19 @@ footer {
 }
 .attribution a {
 	color: hsl(228, 45%, 44%);
+}
+@media screen and (min-width: 27rem) {
+	.container {
+		padding: 2.5rem;
+	}
+}
+@media screen and (min-height: 39rem) and (max-width: 27rem) {
+	footer {
+		bottom: 0;
+	}
+}
+@media screen and (min-width: 27rem) and (min-height: 40rem) {
+	footer {
+		bottom: 0;
+	}
 }
